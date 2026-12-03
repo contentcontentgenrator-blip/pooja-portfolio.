@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   applicationName: `${profile.name} — Portfolio`,
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
-  keywords: ["Pooja Datal", "web developer Pune", "PHP developer", "React developer", "Next.js developer", "technical SEO", "portfolio"],
+  keywords: ["Pooja Datal", "PHP developer Pune", "WordPress developer", "web developer Pune", "CRM developer", "Sales CRM", "DM CRM", "lead capture", "technical SEO", "portfolio"],
   alternates: { canonical: "/", languages: { "en-IN": "/", "x-default": "/" } },
   openGraph: {
     type: "profile",
@@ -38,13 +38,27 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   formatDetection: { telephone: false },
+  category: "technology",
+  other: { "geo.region": "IN-MH", "geo.placename": "Pune" },
 };
 
-export const viewport: Viewport = { themeColor: "#1F4E79" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F4F6F8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E141B" },
+  ],
+  colorScheme: "light dark",
+};
+
+// Applies a saved light/dark choice before the page paints, so there is no flash.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
+    <html lang="en-IN" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Header />

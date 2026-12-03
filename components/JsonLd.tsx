@@ -31,7 +31,7 @@ export default function JsonLd() {
         address: { "@type": "PostalAddress", addressLocality: "Pune", addressRegion: "Maharashtra", addressCountry: "IN" },
         worksFor: { "@type": "Organization", name: experience[0].company },
         alumniOf: { "@type": "CollegeOrUniversity", name: education[0].place },
-        knowsAbout: ["React", "Next.js", "JavaScript", "PHP", "Node.js", "MySQL", "PostgreSQL", "WordPress", "AWS EC2", "Cloudflare CDN", "Technical SEO", "Core Web Vitals"],
+        knowsAbout: ["PHP", "WordPress", "MySQL", "JavaScript", "CRM development", "Lead capture", "Node.js", "PostgreSQL", "React", "Next.js", "AWS EC2", "Cloudflare CDN", "Technical SEO", "Core Web Vitals"],
         sameAs: [profile.linkedin, profile.github].filter(Boolean),
       },
       {

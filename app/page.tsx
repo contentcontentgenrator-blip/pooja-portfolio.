@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import Mock from "@/components/Mock";
+import ProjectShot from "@/components/ProjectShot";
+import LeadFlow from "@/components/LeadFlow";
 import JsonLd from "@/components/JsonLd";
 import { education, experience, profile, projects, siteUrl, skills, trace } from "@/data/profile";
 
@@ -56,13 +57,13 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <h2>Projects</h2>
-            <p>Two internal tools used every day by sales and HR, and two public sites I built and run in production.</p>
+            <p>Two CRMs that capture and close every website lead, the report websites that feed them, and an HR portal. All in daily use.</p>
           </div>
           <div className="projects">
             {projects.map((p) => (
               <article className="project" key={p.slug}>
                 <div className="project-visual">
-                  <Mock kind={p.mock} />
+                  <ProjectShot project={p} />
                 </div>
                 <div className="project-body">
                   <p className="project-type">{p.type}</p>
@@ -90,8 +91,15 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Lead journey across the websites and both CRMs */}
+      <section id="lead-flow" className="section section-tint flow-section">
+        <div className="wrap">
+          <LeadFlow />
+        </div>
+      </section>
+
       {/* Experience (resume) */}
-      <section id="experience" className="section section-tint">
+      <section id="experience" className="section">
         <div className="wrap">
           <div className="section-head">
             <h2>Experience</h2>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Mock from "@/components/Mock";
+import ProjectShot from "@/components/ProjectShot";
+import LeadFlow from "@/components/LeadFlow";
 import { getProject, profile, projects, siteUrl } from "@/data/profile";
 
 // Build one page per project at deploy time (fast + great for SEO).
@@ -36,6 +37,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         "@type": "CreativeWork",
         name: p.title,
         description: p.summary,
+        image: `${siteUrl}${p.image}`,
         keywords: p.stack.join(", "),
         url: `${siteUrl}/projects/${p.slug}`,
         creator: { "@type": "Person", name: profile.name, "@id": `${siteUrl}/#person` },
@@ -66,7 +68,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </header>
 
         <div className="detail-grid">
-          <Mock kind={p.mock} />
+          <ProjectShot project={p} preload />
           <div>
             <section>
               <h2>What it does</h2>
@@ -85,6 +87,12 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             </section>
           </div>
         </div>
+
+        {p.leadFlow && (
+          <section className="detail-flow">
+            <LeadFlow />
+          </section>
+        )}
 
         <aside className="more">
           <h2>More projects</h2>
