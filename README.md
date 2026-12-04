@@ -64,7 +64,7 @@ The resume page (`/resume`) updates itself from `profile.ts`. The downloadable P
 
 **Pages**
 - `/` — one page with hero, CRM suite, how a lead travels, websites, automation, experience (resume), skills, education, and contact links (email, phone, LinkedIn — no form)
-- `/projects/...` — one page per project (8 in total: 3 CRM tools, 3 websites, Python automation and the HR portal). More pages = more chances to appear on Google
+- `/projects/...` — one page per project (9 in total: 3 CRM tools, 4 websites, Python automation and the HR portal). More pages = more chances to appear on Google
 - `/resume` — your full resume as a web page, with Print / Save as PDF
 
 **SEO**

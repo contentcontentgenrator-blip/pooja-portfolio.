@@ -35,7 +35,7 @@ export const profile = {
 // Quick numbers shown under the intro.
 export const stats = [
   { value: "4+", label: "years building for the web" },
-  { value: "8", label: "projects shipped and in use" },
+  { value: "9", label: "projects shipped and in use" },
   { value: "3", label: "CRM tools built end to end" },
 ];
 
@@ -45,7 +45,7 @@ export const highlights = ["PHP", "CodeIgniter", "WordPress", "MySQL", "JavaScri
 // Which home-page section a project appears in.
 export const groups = {
   crm: { title: "CRM suite", lead: "Three connected tools that take a website lead from first form to closed deal. I built all three." },
-  web: { title: "Websites", lead: "Live PHP websites I built and run: market research report stores with lead capture wired to the DM CRM." },
+  web: { title: "Websites", lead: "Live PHP and WordPress websites I built and run for market research companies, with lead capture wired to the DM CRM." },
   tools: { title: "Automation and internal tools", lead: "The scripts and portals that keep the teams and the sites running." },
 } as const;
 export type Group = keyof typeof groups;
@@ -122,6 +122,24 @@ export const projects: Project[] = [
 
   // ---------- Websites ----------
   {
+    slug: "reports-insights",
+    title: "Reports Insights",
+    group: "web",
+    type: "Market research and consulting website",
+    stack: ["PHP", "MySQL", "JavaScript", "Bootstrap", "Cloudflare"],
+    oneLine: "Company website for Reports Insights Consulting: market research reports across 14 industries, trending reports, blogs, press releases and sales chat.",
+    summary:
+      "The main website of Reports Insights Consulting, where I work. It sells market research reports, consulting and forecasts across 14 industries, with trending reports, insights and press releases, and a live chat that connects visitors with the sales team.",
+    points: [
+      "Industry pages for 14 sectors, with trending industries and trending reports on the home page",
+      "Report pages with forecast details, CAGR and page counts",
+      "Blogs and press releases section for fresh, indexable content",
+      "Live sales chat, newsletter signup and contact options",
+      "Hosting, Cloudflare CDN, SSL and technical SEO",
+    ],
+    url: "https://www.reportsinsights.com/",
+  },
+  {
     slug: "worldwide-market-reports",
     title: "Worldwide Market Reports",
     group: "web",
@@ -155,21 +173,24 @@ export const projects: Project[] = [
     ],
     url: "https://www.consegicbusinessintelligence.com/",
   },
+
   {
-    slug: "saturate-insights",
-    title: "Saturate Insights",
+    slug: "market-research-community",
+    title: "Market Research Community",
     group: "web",
-    type: "Report platform",
-    stack: ["PHP", "MySQL", "HTML", "Bootstrap", "CSS"],
-    oneLine: "Report platform with sector listings, filters, detail pages and Request sample and Buy now forms that send every lead to the DM CRM.",
+    type: "WordPress research website",
+    stack: ["WordPress", "PHP", "MySQL", "jQuery", "Cloudflare"],
+    oneLine: "WordPress site for Reports Insights Consulting's custom research and consulting brand: services, latest reports, 15 industry pages and blogs.",
     summary:
-      "Sector-wise report listings with filters, detail pages and Request sample and Buy now forms that send every lead straight to the DM CRM.",
+      "A WordPress website for Market Research Community, a product of Reports Insights Consulting. It presents custom research, growth consulting and client acquisition services, with latest reports, industry pages and a blog.",
     points: [
-      "Reusable PHP and Bootstrap templates for listings and report pages",
-      "Domain records, CDN and hosting configured",
-      "Technical SEO and structured data",
+      "Built on WordPress, with custom page layouts for services, industries and reports",
+      "Services tabs for custom research, growth consulting, client acquisition and innovation",
+      "Latest reports, trending industries and 15 industry pages",
+      "Blog section, site search, testimonials and contact pages",
+      "Served through Cloudflare, with technical SEO across the site",
     ],
-    url: "https://saturateinsights.com/",
+    url: "https://marketresearchcommunity.com/",
   },
 
   // ---------- Automation and internal tools ----------
@@ -225,7 +246,7 @@ export const experience = [
     company: "Reports Insights Consulting Pvt Ltd",
     dates: "Jan 2026 – Present",
     points: [
-      "Build and maintain market-intelligence websites end to end in PHP, MySQL, HTML, Bootstrap and CSS (Consegic Business Intelligence, Saturate Insights).",
+      "Build and maintain market-intelligence websites end to end in PHP, MySQL, HTML, Bootstrap and CSS (Reports Insights, Consegic Business Intelligence) and the WordPress site Market Research Community.",
       "Manage hosting across Bluehost, AWS EC2 and GoDaddy: deployments, DNS, SSL and Cloudflare CDN.",
       "Own technical SEO across all properties: structured data, sitemaps, canonicals, redirects and Core Web Vitals.",
       "Automate report publishing, sitemap and link checks with scheduled Python scripts.",
