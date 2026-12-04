@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ProjectShot from "@/components/ProjectShot";
 import LeadFlow from "@/components/LeadFlow";
 import { getProject, profile, projects, siteUrl } from "@/data/profile";
 
@@ -37,7 +36,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         "@type": "CreativeWork",
         name: p.title,
         description: p.summary,
-        image: `${siteUrl}${p.image}`,
         keywords: p.stack.join(", "),
         url: `${siteUrl}/projects/${p.slug}`,
         creator: { "@type": "Person", name: profile.name, "@id": `${siteUrl}/#person` },
@@ -60,7 +58,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <div className="detail-bg" aria-hidden="true" />
       <div className="wrap">
         <nav aria-label="Breadcrumb" className="crumb">
-          <Link href="/#work">← All projects</Link>
+          <Link href={`/#${p.group === "web" ? "work" : p.group}`}>← All projects</Link>
         </nav>
         <header className="detail-head">
           <p className="eyebrow">{p.type}</p>
@@ -69,12 +67,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </header>
 
         <div className="detail-grid">
-          <ProjectShot project={p} preload />
-          <div>
-            <section>
-              <h2>What it does</h2>
-              <ul className="ticks">{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
-            </section>
+          <section className="detail-box">
+            <h2>What it does</h2>
+            <ul className="ticks">{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+          </section>
+          <div className="detail-box">
             <section>
               <h2>Built with</h2>
               <ul className="stack">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>

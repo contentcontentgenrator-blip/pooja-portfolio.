@@ -70,8 +70,6 @@ export type Project = {
   summary: string;
   points: string[];
   url: string; // live address, or "" for internal tools
-  image: string; // file in /public/projects
-  imageAlt: string;
   leadFlow?: boolean; // show the "how a lead travels" steps on this project's page
 };
 
@@ -93,8 +91,6 @@ export const projects: Project[] = [
       "One-click hand-off of qualified leads to a rep in the Sales CRM",
     ],
     url: "",
-    image: "/projects/dm-crm.svg",
-    imageAlt: "DM CRM lead inbox with leads by source, daily form submissions and a table of new leads",
     leadFlow: true,
   },
   {
@@ -114,8 +110,6 @@ export const projects: Project[] = [
       "Engaged leads flagged back in the DM CRM for sales",
     ],
     url: "",
-    image: "/projects/email-marketing.svg",
-    imageAlt: "Email marketing dashboard with emails sent, open rate, click rate, opens by day and a list of campaigns",
     leadFlow: true,
   },
   {
@@ -133,8 +127,6 @@ export const projects: Project[] = [
       "Revenue and conversion dashboards, with CSV export for reports",
     ],
     url: "",
-    image: "/projects/sales-crm.svg",
-    imageAlt: "Sales CRM pipeline board with deals in New, Contacted, Proposal sent and Won columns",
     leadFlow: true,
   },
 
@@ -156,8 +148,6 @@ export const projects: Project[] = [
       "Served through Cloudflare for speed and SSL",
     ],
     url: "https://www.worldwidemarketreports.com/",
-    image: "/projects/worldwidemarketreports.webp",
-    imageAlt: "Worldwide Market Reports home page with report search by industry and publisher, key numbers and latest reports",
   },
   {
     slug: "consegic-business-intelligence",
@@ -174,8 +164,6 @@ export const projects: Project[] = [
       "On-page technical SEO across the site",
     ],
     url: "https://www.consegicbusinessintelligence.com/",
-    image: "/projects/consegic-business-intelligence.svg",
-    imageAlt: "Consegic Business Intelligence home page with report search, industry categories and latest reports",
   },
   {
     slug: "saturate-insights",
@@ -192,8 +180,6 @@ export const projects: Project[] = [
       "Technical SEO and structured data",
     ],
     url: "https://saturateinsights.com/",
-    image: "/projects/saturate-insights.svg",
-    imageAlt: "Saturate Insights healthcare report listing with filters and Request sample and Buy now buttons",
   },
 
   // ---------- Automation and internal tools ----------
@@ -213,8 +199,6 @@ export const projects: Project[] = [
       "Daily summary email to the marketing team, scheduled with cron",
     ],
     url: "",
-    image: "/projects/python-automation.svg",
-    imageAlt: "Terminal running a Python automation that publishes reports, rebuilds sitemaps, checks links and exports leads",
   },
   {
     slug: "hr-portal",
@@ -231,8 +215,6 @@ export const projects: Project[] = [
       "Document uploads and secure login",
     ],
     url: "",
-    image: "/projects/hr-portal.svg",
-    imageAlt: "HR portal dashboard with headcount, leave requests to approve and weekly attendance",
   },
 ];
 

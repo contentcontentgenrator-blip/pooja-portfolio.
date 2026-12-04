@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/profile";
 
@@ -13,15 +12,6 @@ export default function ProjectCards({ items }: { items: Project[] }) {
         const isWide = i < wide;
         return (
           <li className={`card${isWide ? " card-wide" : ""}`} key={p.slug}>
-            <div className="card-shot">
-              <Image
-                src={p.image}
-                alt={p.imageAlt}
-                width={1200}
-                height={800}
-                sizes={isWide ? "(max-width: 760px) 100vw, 560px" : "(max-width: 760px) 100vw, 370px"}
-              />
-            </div>
             <div className="card-body">
               <p className="card-meta">
                 <span>{p.type}</span>

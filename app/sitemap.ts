@@ -8,14 +8,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteUrl}/`,
       changeFrequency: "monthly",
       priority: 1,
-      images: [`${siteUrl}/opengraph-image.png`, ...projects.map((p) => `${siteUrl}${p.image}`)],
+      images: [`${siteUrl}/opengraph-image.png`],
     },
     { url: `${siteUrl}/resume`, changeFrequency: "monthly", priority: 0.9 },
     ...projects.map((p) => ({
       url: `${siteUrl}/projects/${p.slug}`,
       changeFrequency: "yearly" as const,
       priority: 0.8,
-      images: [`${siteUrl}${p.image}`],
     })),
   ];
 }
