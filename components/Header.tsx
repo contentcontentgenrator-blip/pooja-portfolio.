@@ -6,13 +6,15 @@ export default function Header() {
     <header className="top">
       <div className="wrap top-in">
         <Link className="logo" href="/" aria-label="Pooja Datal, home">
-          pooja<span>.</span>datal
+          <span className="logo-mark" aria-hidden="true">PD</span>
+          <span>pooja<span className="logo-dot">.</span>datal</span>
         </Link>
         <nav aria-label="Main">
-          <Link href="/#work">Projects</Link>
-          <Link href="/#lead-flow">CRM</Link>
-          <Link href="/#experience">Resume</Link>
-          <Link href="/#skills">Skills</Link>
+          <Link href="/#crm">CRM</Link>
+          <Link href="/#work">Websites</Link>
+          <Link href="/#tools">Automation</Link>
+          <Link href="/#experience">Experience</Link>
+          <Link href="/resume">Resume</Link>
           <Link className="nav-cta" href="/#contact">Contact</Link>
           <ThemeToggle />
         </nav>

@@ -57,12 +57,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   return (
     <article className="detail">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <div className="detail-bg" aria-hidden="true" />
       <div className="wrap">
         <nav aria-label="Breadcrumb" className="crumb">
-          <Link href="/#work">All projects</Link>
+          <Link href="/#work">← All projects</Link>
         </nav>
         <header className="detail-head">
-          <p className="project-type">{p.type}</p>
+          <p className="eyebrow">{p.type}</p>
           <h1>{p.title}</h1>
           <p>{p.summary}</p>
         </header>

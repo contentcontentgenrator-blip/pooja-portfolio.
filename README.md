@@ -34,12 +34,7 @@ Unzip `Pooja_Datal_Portfolio_NextJS.zip` on your computer. You'll get a folder c
 
 Your site is live. Share that link on your resume and LinkedIn.
 
-### Step 5 — Turn on the contact form (one time)
-1. Open your live site, scroll to **Let's talk**, and send yourself a test message.
-2. Check your Gmail (also Spam) for an email from **FormSubmit** and click **Activate**.
-3. From now on, every message people send arrives in your Gmail.
-
-### Step 6 — Tell Google about your site
+### Step 5 — Tell Google about your site
 1. Go to https://search.google.com/search-console and add your Vercel address (choose **URL prefix**).
 2. Verify using the **HTML tag** option: copy the code, then on GitHub open `app/layout.tsx`, click the pencil ✏️, and inside `metadata` add:
    `verification: { google: "PASTE-THE-CODE-HERE" },`
@@ -56,7 +51,7 @@ Your site is live. Share that link on your resume and LinkedIn.
 
 To add your GitHub link: in `profile.ts`, change `github: ""` to `github: "https://github.com/your-username"`.
 
-To replace the resume PDF: open the `public` folder on GitHub → **Add file** → **Upload files**, and upload a new file with exactly the same name `Pooja_Datal_Web_Developer.pdf`.
+The resume page (`/resume`) updates itself from `profile.ts`. The downloadable PDF does not; to replace it, open `/resume` on your site, click **Print / Save as PDF**, save it as `Pooja_Datal_Web_Developer.pdf`, then open the `public` folder on GitHub → **Add file** → **Upload files**, and upload a new file with exactly the same name `Pooja_Datal_Web_Developer.pdf`.
 
 ## Using your own domain later (e.g. poojadatal.com)
 1. Vercel → your project → **Settings** → **Domains** → add your domain and follow the DNS steps (GoDaddy or Cloudflare).
@@ -68,9 +63,9 @@ To replace the resume PDF: open the `public` folder on GitHub → **Add file** �
 ## What's included
 
 **Pages**
-- `/` — one page with hero, projects, experience (resume), skills, education, contact form
-- `/projects/sales-crm`, `/projects/hr-portal`, `/projects/consegic-business-intelligence`, `/projects/saturate-insights` — one page per project (more pages = more chances to appear on Google)
-- `/thanks` — shown after the contact form is sent
+- `/` — one page with hero, CRM suite, how a lead travels, websites, automation, experience (resume), skills, education, and contact links (email, phone, LinkedIn — no form)
+- `/projects/...` — one page per project (10 in total: 3 CRM tools, 5 websites, Python automation and the HR portal). More pages = more chances to appear on Google
+- `/resume` — your full resume as a web page, with Print / Save as PDF
 
 **SEO**
 - Title, description, keywords, canonical URL, hreflang and robots tags on every page

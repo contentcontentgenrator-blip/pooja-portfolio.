@@ -1,35 +1,49 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
-import ProjectShot from "@/components/ProjectShot";
 import LeadFlow from "@/components/LeadFlow";
 import JsonLd from "@/components/JsonLd";
-import { education, experience, profile, projects, siteUrl, skills, trace } from "@/data/profile";
+import ProjectCards from "@/components/ProjectCards";
+import { education, experience, groups, profile, projectsIn, skills, stats, trace } from "@/data/profile";
 
 export default function Home() {
   return (
     <>
       <JsonLd />
 
-      {/* Hero with the request trace */}
+      {/* Hero: intro on the left, request trace on the right, dot-grid pattern behind */}
       <section className="hero">
-        <div className="wrap">
-          <p className="hello">
-            {profile.name}, {profile.role} in {profile.location}
-          </p>
-          <h1>{profile.headline}</h1>
-          <p className="intro">{profile.intro}</p>
-          <div className="hero-actions">
-            <a className="btn btn-solid" href="#work">See my projects</a>
-            <a className="btn btn-line" href={profile.resume} download>Download resume (PDF)</a>
+        <div className="hero-bg" aria-hidden="true" />
+        <div className="wrap hero-in">
+          <div className="hero-text">
+            {profile.status && (
+              <p className="status">
+                <span className="pulse" aria-hidden="true" />
+                {profile.status}
+              </p>
+            )}
+            <p className="hello">
+              Hi, I&apos;m <strong>{profile.name}</strong>, {profile.role} in {profile.location}.
+            </p>
+            <h1>{profile.headline}</h1>
+            <p className="intro">{profile.intro}</p>
+            <div className="hero-actions">
+              <a className="btn btn-solid" href="#crm">See my work</a>
+              <a className="btn btn-line" href="/resume">View resume</a>
+            </div>
+            <dl className="stats">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <figure className="trace" aria-labelledby="trace-cap">
+            <div className="window-bar" aria-hidden="true"><i /><i /><i /></div>
             <figcaption id="trace-cap">
-              <span className="trace-url">
-                <span className="lock" aria-hidden="true" />
-                What happens when someone opens a site I built
-              </span>
-              <span className="trace-note">I work on every step</span>
+              <span className="lock" aria-hidden="true" />
+              What happens when someone opens a site I built
             </figcaption>
             <ol className="trace-rows">
               {trace.map((t, i) => (
@@ -48,144 +62,128 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <p className="trace-note">I work on every step.</p>
           </figure>
         </div>
       </section>
 
-      {/* Projects */}
+      {/* CRM suite: the three CRM tools, then how a lead moves through them */}
+      <section id="crm" className="section section-tint">
+        <div className="wrap">
+          <header className="section-head">
+            <p className="eyebrow">Built end to end</p>
+            <h2>{groups.crm.title}</h2>
+            <p>{groups.crm.lead}</p>
+          </header>
+          <ProjectCards items={projectsIn("crm")} />
+          <div id="lead-flow" className="crm-flow">
+            <LeadFlow headingLevel={3} />
+          </div>
+        </div>
+      </section>
+
+      {/* Websites */}
       <section id="work" className="section">
         <div className="wrap">
-          <div className="section-head">
-            <h2>Projects</h2>
-            <p>Two CRMs that capture and close every website lead, the report websites that feed them, and an HR portal. All in daily use.</p>
-          </div>
-          <div className="projects">
-            {projects.map((p) => (
-              <article className="project" key={p.slug}>
-                <div className="project-visual">
-                  <ProjectShot project={p} />
-                </div>
-                <div className="project-body">
-                  <p className="project-type">{p.type}</p>
-                  <h3>
-                    <Link className="project-title-link" href={`/projects/${p.slug}`}>{p.title}</Link>
-                  </h3>
-                  <p>{p.summary}</p>
-                  <ul className="ticks">
-                    {p.points.map((pt) => <li key={pt}>{pt}</li>)}
-                  </ul>
-                  <ul className="stack" aria-label="Built with">
-                    {p.stack.map((s) => <li key={s}>{s}</li>)}
-                  </ul>
-                  {p.url ? (
-                    <a className="visit" href={p.url} target="_blank" rel="noopener">
-                      Visit {new URL(p.url).hostname}
-                    </a>
-                  ) : (
-                    <p className="private">Internal company tool, so there&apos;s no public link. Happy to walk you through it.</p>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
+          <header className="section-head">
+            <p className="eyebrow">Live and in use</p>
+            <h2>{groups.web.title}</h2>
+            <p>{groups.web.lead}</p>
+          </header>
+          <ProjectCards items={projectsIn("web")} />
         </div>
       </section>
 
-      {/* Lead journey across the websites and both CRMs */}
-      <section id="lead-flow" className="section section-tint flow-section">
+      {/* Automation and internal tools */}
+      <section id="tools" className="section">
         <div className="wrap">
-          <LeadFlow />
+          <header className="section-head">
+            <p className="eyebrow">Behind the scenes</p>
+            <h2>{groups.tools.title}</h2>
+            <p>{groups.tools.lead}</p>
+          </header>
+          <ProjectCards items={projectsIn("tools")} />
         </div>
       </section>
 
-      {/* Experience (resume) */}
+      {/* Experience + skills side by side */}
       <section id="experience" className="section">
-        <div className="wrap">
-          <div className="section-head">
-            <h2>Experience</h2>
-            <p>Five years of building, hosting and maintaining sites for real businesses.</p>
-          </div>
-          <ol className="timeline">
-            {experience.map((job) => (
-              <li className="job" key={job.company}>
-                <div className="job-when">{job.dates}</div>
-                <div className="job-what">
+        <div className="wrap about">
+          <div>
+            <header className="section-head section-head-left">
+              <p className="eyebrow">Resume</p>
+              <h2>Experience</h2>
+            </header>
+            <ol className="timeline">
+              {experience.map((job) => (
+                <li className="job" key={job.company}>
+                  <p className="job-when">{job.dates}</p>
                   <h3>
-                    {job.role}
-                    <span>at {job.company}</span>
+                    {job.role} <span>· {job.company}</span>
                   </h3>
                   <ul>
                     {job.points.map((pt) => <li key={pt}>{pt}</li>)}
                   </ul>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Skills + education */}
-      <section id="skills" className="section">
-        <div className="wrap">
-          <div className="section-head">
-            <h2>Skills</h2>
-            <p>Grouped by what they do for a website.</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="skill-groups">
+
+          <aside id="skills" className="side">
+            <header className="section-head section-head-left">
+              <p className="eyebrow">Toolbox</p>
+              <h2>Skills</h2>
+            </header>
             {Object.entries(skills).map(([group, list]) => (
               <div className="skill-group" key={group}>
                 <h3>{group}</h3>
-                <ul>{list.map((s) => <li key={s}>{s}</li>)}</ul>
+                <ul className="stack">{list.map((s) => <li key={s}>{s}</li>)}</ul>
               </div>
             ))}
-          </div>
-          <div className="edu">
-            <h3>Education</h3>
-            {education.map((ed) => (
-              <p key={ed.title}>
-                <strong>{ed.title}</strong> {ed.place}
-                {ed.dates ? `, ${ed.dates}` : ""}
-              </p>
-            ))}
-          </div>
+            <div className="skill-group edu">
+              <h3>Education</h3>
+              {education.map((ed) => (
+                <p key={ed.title}>
+                  <strong>{ed.title}</strong>
+                  <span>
+                    {ed.place}
+                    {ed.dates ? `, ${ed.dates}` : ""}
+                  </span>
+                </p>
+              ))}
+            </div>
+          </aside>
         </div>
       </section>
 
-      {/* Contact: messages are emailed to you through FormSubmit (free, no setup) */}
-      <section id="contact" className="section contact">
+      {/* Contact: direct links only, no form */}
+      <section id="contact" className="contact">
+        <div className="contact-bg" aria-hidden="true" />
         <div className="wrap contact-in">
-          <div className="contact-text">
-            <h2>Let&apos;s talk</h2>
-            <p>Hiring for a web developer role, or need a site built and launched? Send a message and I&apos;ll reply within a day.</p>
-            <ul className="contact-list">
-              <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-              <li><a href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`}>{profile.phone}</a></li>
-              <li><a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-              {profile.github && <li><a href={profile.github} target="_blank" rel="noopener">GitHub</a></li>}
-            </ul>
-          </div>
-
-          <form className="form" method="post" action={`https://formsubmit.co/${profile.email}`}>
-            <input type="hidden" name="_subject" value="New message from your portfolio" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_next" value={`${siteUrl}/thanks`} />
-            <div className="hp" aria-hidden="true">
-              <label>Leave this empty <input type="text" name="_honey" tabIndex={-1} autoComplete="off" /></label>
-            </div>
-            <label className="field">
-              <span>Your name</span>
-              <input type="text" name="name" required maxLength={80} autoComplete="name" />
-            </label>
-            <label className="field">
-              <span>Email</span>
-              <input type="email" name="email" required maxLength={120} autoComplete="email" />
-            </label>
-            <label className="field">
-              <span>Message</span>
-              <textarea name="message" rows={5} required minLength={10} maxLength={3000} />
-            </label>
-            <button className="btn btn-solid" type="submit">Send message</button>
-          </form>
+          <p className="eyebrow">Contact</p>
+          <h2>Let&apos;s build something that works.</h2>
+          <p className="contact-lead">
+            Hiring for a web developer role, or need a site built and launched? Email or call me. I reply within a day.
+          </p>
+          <ul className="contact-links">
+            <li>
+              <a className="btn btn-bright" href={`mailto:${profile.email}`}>{profile.email}</a>
+            </li>
+            <li>
+              <a className="btn btn-ghost" href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`}>{profile.phone}</a>
+            </li>
+            <li>
+              <a className="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+            </li>
+            {profile.github && (
+              <li>
+                <a className="btn btn-ghost" href={profile.github} target="_blank" rel="noopener">GitHub</a>
+              </li>
+            )}
+            <li>
+              <a className="btn btn-ghost" href={profile.resume} download>Resume (PDF)</a>
+            </li>
+          </ul>
         </div>
       </section>
     </>

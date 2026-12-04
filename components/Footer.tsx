@@ -5,9 +5,9 @@ export default function Footer() {
     <footer className="foot">
       <div className="wrap foot-in">
         <p>
-          &copy; {profile.name}. Built with Next.js, hosted on Vercel.
+          &copy; {profile.name} · {profile.role}, {profile.location}
         </p>
-        <a href="#">Back to top</a>
+        <a href="#main">Back to top ↑</a>
       </div>
     </footer>
   );

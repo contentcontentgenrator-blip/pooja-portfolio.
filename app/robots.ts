@@ -4,7 +4,7 @@ import { siteUrl } from "@/data/profile";
 // Served automatically at /robots.txt
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/thanks"] },
+    rules: { userAgent: "*", allow: "/" },
     sitemap: `${siteUrl}/sitemap.xml`,
     host: siteUrl,
   };

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { leadFlow } from "@/data/profile";
 
-const where = { site: "Report website", dm: "DM CRM", sales: "Sales CRM" } as const;
+const where = { site: "Report website", dm: "DM CRM", email: "Email tool", sales: "Sales CRM" } as const;
 
 // The journey of one website lead, from form to closed deal.
 export default function LeadFlow({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
@@ -9,8 +9,9 @@ export default function LeadFlow({ headingLevel = 2 }: { headingLevel?: 2 | 3 })
   return (
     <div className="flow">
       <div className="flow-head">
+        <p className="eyebrow">How the CRMs work together</p>
         <H>How a lead travels</H>
-        <p>From a form on a report website to a closed deal. I built every step of it.</p>
+        <p>From a form on a report website to a closed deal, through the DM CRM, the email tool and the Sales CRM. I built every step of it.</p>
         <ul className="flow-key" aria-label="Where each step happens">
           {(Object.keys(where) as (keyof typeof where)[]).map((k) => (
             <li key={k} className={`at-${k}`}>{where[k]}</li>
