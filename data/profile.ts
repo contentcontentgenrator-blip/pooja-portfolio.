@@ -39,18 +39,8 @@ export const stats = [
   { value: "3", label: "CRM tools built end to end" },
 ];
 
-export type Tone = "dns" | "cdn" | "server" | "app" | "db" | "render" | "seo";
-
-// Hero "request trace": start/len are percentages of the bar width.
-export const trace: { step: string; detail: string; start: number; len: number; tone: Tone }[] = [
-  { step: "DNS lookup", detail: "GoDaddy records, subdomains", start: 0, len: 12, tone: "dns" },
-  { step: "CDN edge", detail: "Cloudflare cache, SSL", start: 12, len: 14, tone: "cdn" },
-  { step: "Server", detail: "AWS EC2, Bluehost, Vercel", start: 26, len: 18, tone: "server" },
-  { step: "App", detail: "PHP, CodeIgniter, WordPress", start: 44, len: 26, tone: "app" },
-  { step: "Database", detail: "MySQL, PostgreSQL", start: 52, len: 12, tone: "db" },
-  { step: "Page rendered", detail: "HTML, Bootstrap, jQuery", start: 70, len: 18, tone: "render" },
-  { step: "Found on Google", detail: "Schema, sitemaps, Core Web Vitals", start: 88, len: 12, tone: "seo" },
-];
+// Core skills in the moving strip under the hero.
+export const highlights = ["PHP", "CodeIgniter", "WordPress", "MySQL", "JavaScript", "jQuery", "AJAX", "REST APIs", "Bootstrap", "Python", "AWS EC2", "Cloudflare", "Technical SEO", "CRM development"];
 
 // Which home-page section a project appears in.
 export const groups = {

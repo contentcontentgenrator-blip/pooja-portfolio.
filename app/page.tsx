@@ -1,18 +1,17 @@
-import type { CSSProperties } from "react";
 import LeadFlow from "@/components/LeadFlow";
 import JsonLd from "@/components/JsonLd";
 import ProjectCards from "@/components/ProjectCards";
-import { education, experience, groups, profile, projectsIn, skills, stats, trace } from "@/data/profile";
+import { education, experience, groups, highlights, profile, projectsIn, skills, stats } from "@/data/profile";
 
 export default function Home() {
   return (
     <>
       <JsonLd />
 
-      {/* Hero: intro on the left, request trace on the right, dot-grid pattern behind */}
+      {/* Hero: compact intro with a dot-grid pattern behind */}
       <section className="hero">
         <div className="hero-bg" aria-hidden="true" />
-        <div className="wrap hero-in">
+        <div className="wrap">
           <div className="hero-text">
             {profile.status && (
               <p className="status">
@@ -39,33 +38,19 @@ export default function Home() {
             </dl>
           </div>
 
-          <figure className="trace" aria-labelledby="trace-cap">
-            <div className="window-bar" aria-hidden="true"><i /><i /><i /></div>
-            <figcaption id="trace-cap">
-              <span className="lock" aria-hidden="true" />
-              What happens when someone opens a site I built
-            </figcaption>
-            <ol className="trace-rows">
-              {trace.map((t, i) => (
-                <li
-                  key={t.step}
-                  className="trace-row"
-                  style={{ "--start": t.start, "--len": t.len, "--i": i } as CSSProperties}
-                >
-                  <span className="trace-label">
-                    <strong>{t.step}</strong>
-                    <small>{t.detail}</small>
-                  </span>
-                  <span className="trace-lane">
-                    <span className={`trace-bar tone-${t.tone}`} />
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <p className="trace-note">I work on every step.</p>
-          </figure>
         </div>
       </section>
+
+      {/* Moving strip of core skills (decorative; the full list is in the Skills section) */}
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          {[0, 1].map((n) => (
+            <ul key={n}>
+              {highlights.map((s) => <li key={s}>{s}</li>)}
+            </ul>
+          ))}
+        </div>
+      </div>
 
       {/* CRM suite: the three CRM tools, then how a lead moves through them */}
       <section id="crm" className="section section-tint">

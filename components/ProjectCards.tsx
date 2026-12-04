@@ -1,36 +1,28 @@
 import Link from "next/link";
 import type { Project } from "@/data/profile";
 
-// Grid of project cards. The grid has 3 columns; when the count doesn't divide by 3,
-// the first cards are made wide so the rows always fill (5 → 2 wide + 3, 2 → 2 wide, 4 → 4 wide).
+// Projects as a numbered editorial list (no boxes): number, title + one-line summary,
+// type + stack, and an arrow. The whole row is clickable through the title link.
 export default function ProjectCards({ items }: { items: Project[] }) {
-  const rest = items.length % 3;
-  const wide = rest === 0 ? 0 : rest === 2 ? 2 : Math.min(4, items.length);
   return (
-    <ul className="cards">
-      {items.map((p, i) => {
-        const isWide = i < wide;
-        return (
-          <li className={`card${isWide ? " card-wide" : ""}`} key={p.slug}>
-            <div className="card-body">
-              <p className="card-meta">
-                <span>{p.type}</span>
-                <span className={p.url ? "tag tag-live" : "tag"}>{p.url ? "Live site" : "Internal tool"}</span>
-              </p>
-              <h3>
-                <Link className="card-link" href={`/projects/${p.slug}`}>{p.title}</Link>
-              </h3>
-              <p className="card-summary">{p.summary}</p>
-              <ul className="stack" aria-label="Built with">
-                {p.stack.slice(0, 4).map((s) => <li key={s}>{s}</li>)}
-              </ul>
-              <span className="card-more" aria-hidden="true">
-                {p.url ? `View project · ${new URL(p.url).hostname.replace(/^www\./, "")}` : "View project"} →
-              </span>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+    <ol className="plist">
+      {items.map((p, i) => (
+        <li className="prow" key={p.slug}>
+          <span className="prow-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <div className="prow-main">
+            <h3>
+              <Link className="prow-link" href={`/projects/${p.slug}`}>{p.title}</Link>
+              {p.url && <span className="live" title="Live website">Live</span>}
+            </h3>
+            <p>{p.oneLine}</p>
+          </div>
+          <div className="prow-meta">
+            <span className="prow-type">{p.type}</span>
+            <span className="prow-stack">{p.stack.slice(0, 4).join(" · ")}</span>
+          </div>
+          <span className="prow-arrow" aria-hidden="true">→</span>
+        </li>
+      ))}
+    </ol>
   );
 }
