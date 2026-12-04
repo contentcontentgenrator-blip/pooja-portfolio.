@@ -26,7 +26,7 @@ export const profile = {
     "Web developer with 4+ years in PHP, CodeIgniter, WordPress and MySQL. I build company websites and the CRM suite behind them (DM CRM, email marketing and Sales CRM), automate the busywork with Python, and handle hosting, DNS, CDN, SSL and the technical SEO that gets a site found.",
   // Short version used at the top of the resume page and PDF.
   summary:
-    "PHP developer with 4+ years building and running production websites and the internal tools behind them: report stores, a domain marketplace, agency sites, a full CRM suite (DM CRM, email marketing, Sales CRM) and Python automation. Hands-on from code to hosting, DNS, Cloudflare CDN and technical SEO.",
+    "PHP developer with 4+ years building and running production websites and the internal tools behind them: market research report stores, a full CRM suite (DM CRM, email marketing, Sales CRM) and Python automation. Hands-on from code to hosting, DNS, Cloudflare CDN and technical SEO.",
   description:
     "PHP and WordPress developer in Pune with 4+ years building company websites, a CRM suite (DM CRM, email marketing, Sales CRM), Python automation, hosting, Cloudflare CDN and technical SEO.",
   status: "Open to web developer roles", // small badge at the top of the page (leave "" to hide)
@@ -35,7 +35,7 @@ export const profile = {
 // Quick numbers shown under the intro.
 export const stats = [
   { value: "4+", label: "years building for the web" },
-  { value: "10", label: "projects shipped and in use" },
+  { value: "8", label: "projects shipped and in use" },
   { value: "3", label: "CRM tools built end to end" },
 ];
 
@@ -55,7 +55,7 @@ export const trace: { step: string; detail: string; start: number; len: number; 
 // Which home-page section a project appears in.
 export const groups = {
   crm: { title: "CRM suite", lead: "Three connected tools that take a website lead from first form to closed deal. I built all three." },
-  web: { title: "Websites", lead: "Live PHP websites I built and run: report stores, a domain marketplace and an agency site." },
+  web: { title: "Websites", lead: "Live PHP websites I built and run: market research report stores with lead capture wired to the DM CRM." },
   tools: { title: "Automation and internal tools", lead: "The scripts and portals that keep the teams and the sites running." },
 } as const;
 export type Group = keyof typeof groups;
@@ -194,44 +194,6 @@ export const projects: Project[] = [
     url: "https://saturateinsights.com/",
     image: "/projects/saturate-insights.svg",
     imageAlt: "Saturate Insights healthcare report listing with filters and Request sample and Buy now buttons",
-  },
-  {
-    slug: "namehippo",
-    title: "NameHippo",
-    group: "web",
-    type: "Domain name marketplace",
-    stack: ["PHP", "CodeIgniter", "MySQL", "Bootstrap", "Cloudflare"],
-    oneLine: "Marketplace for brandable .com domains: idea-based name search, industry collections, shortlist and compare, and Escrow.com checkout.",
-    summary:
-      "A marketplace of hand-picked brandable .com domain names. Buyers describe their idea, search and filter names by industry and price, shortlist and compare them, then buy through Escrow.com or make an offer.",
-    points: [
-      "Name search by idea, industry and price, with industry collections",
-      "Shortlist, compare and make-an-offer flows, with sign in",
-      "Domain detail pages and a journal with case studies",
-      "Built on CodeIgniter (PHP) and served through Cloudflare",
-    ],
-    url: "https://namehippo.com/",
-    image: "/projects/namehippo.webp",
-    imageAlt: "NameHippo home page: A name worth building on, with a name search box and featured brandable domains",
-  },
-  {
-    slug: "nspiresoft",
-    title: "Nspiresoft",
-    group: "web",
-    type: "Agency website",
-    stack: ["PHP", "CodeIgniter", "jQuery", "Bootstrap"],
-    oneLine: "Website for a brand strategy and digital marketing agency in Pune: service pages, case studies, blog, careers and contact.",
-    summary:
-      "The website of Nspiresoft, a brand strategy and digital marketing agency in Pune. It presents their services, case studies, team and blog, and turns visitors into enquiries.",
-    points: [
-      "Service pages for branding, web development, digital marketing, SEO and more",
-      "Case studies, blog, careers and team sections",
-      "Contact and free brand audit enquiry forms",
-      "Built on CodeIgniter (PHP) with Bootstrap and jQuery",
-    ],
-    url: "https://nspiresoft.com/",
-    image: "/projects/nspiresoft.webp",
-    imageAlt: "Nspiresoft home page: From Invisible to Irresistible, with a See Our Brand Transformations button",
   },
 
   // ---------- Automation and internal tools ----------
