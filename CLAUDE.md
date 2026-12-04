@@ -15,6 +15,10 @@ npm run lint    # eslint (flat config: next core-web-vitals + typescript)
 
 There is no test suite. Verify changes with `npm run build` and `npm run lint`.
 
+## Sibling copy
+
+The parent folder also holds `../pooja-portfolio-UPLOAD/`, an otherwise identical copy without `node_modules`, `.next` or `next-env.d.ts`. The owner drags it into GitHub's web uploader (see README.md). It is not a git checkout and nothing syncs it. When you change source files here, ask whether to mirror the change into the UPLOAD copy, and never copy build output or `node_modules` into it.
+
 ## Next.js version caveat
 
 This project uses Next.js 16.5 / React 19.3 (see AGENTS.md). Read `node_modules/next/dist/docs/` before using unfamiliar APIs. Notable conventions already in use:
