@@ -48,19 +48,8 @@
   color-scheme: light;
 }
 
-/* Dark theme: follows the system setting unless the visitor picked one with the toggle. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0B0D12; --paper-2: #1A1E29; --white: #12151D; --ink: #E9ECF2; --muted: #9AA3B5; --line: #232838;
-    --accent: #8B93FF; --accent-2: #A9AFFF; --accent-soft: #1C1F3A; --on-accent: #0B0D12;
-    --dot: rgba(255, 255, 255, .09); --hatch: rgba(139, 147, 255, .08);
-    --glow-1: rgba(99, 102, 241, .28); --glow-2: rgba(245, 158, 11, .10);
-    --shadow: rgba(0, 0, 0, .6); --live: #4ADE80; --live-soft: #12301F;
-    --deep: #07080C; --deep-line: #191C27;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
+/* Dark is the default. The light values above apply only when the visitor picks light with the toggle. */
+:root:not([data-theme="light"]) {
   --paper: #0B0D12; --paper-2: #1A1E29; --white: #12151D; --ink: #E9ECF2; --muted: #9AA3B5; --line: #232838;
   --accent: #8B93FF; --accent-2: #A9AFFF; --accent-soft: #1C1F3A; --on-accent: #0B0D12;
   --dot: rgba(255, 255, 255, .09); --hatch: rgba(139, 147, 255, .08);
@@ -268,7 +257,6 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; letter-sp
 }
 .flow-step {
   position: relative; display: grid; gap: 6px; align-content: start;
-  animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * 90ms);
 }
 .flow-num {
   position: relative; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 10px;
@@ -288,12 +276,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; letter-sp
 .theme-toggle:hover { background: var(--paper-2); }
 .theme-toggle svg { width: 17px; height: 17px; }
 .theme-toggle .moon { display: none; }
-:root[data-theme="dark"] .theme-toggle .sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .moon { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle .sun { display: none; }
-  :root:not([data-theme="light"]) .theme-toggle .moon { display: block; }
-}
+:root:not([data-theme="light"]) .theme-toggle .sun { display: none; }
+:root:not([data-theme="light"]) .theme-toggle .moon { display: block; }
 
 /* ---------- experience + skills ---------- */
 .about { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: start; }
@@ -405,7 +389,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; letter-sp
 /* ---------- print: the page prints as a clean resume ---------- */
 @media print {
   @page { margin: 14mm; }
-  :root { --paper: #fff; --white: #fff; --ink: #12151C; --muted: #5A6272; --line: #E1E4EA; --accent: #4F46E5; color-scheme: light; }
+  :root:root:root { --paper: #fff; --paper-2: #EDEFF3; --white: #fff; --ink: #12151C; --muted: #5A6272; --line: #E1E4EA; --accent: #4F46E5; --accent-soft: #EEF0FF; --live: #15803D; color-scheme: light; }
   body { background: #fff; font-size: 10.5pt; }
   .top, .skip, .hero-actions, .status, .ticker, .prow-arrow, .prow-num, .live, #lead-flow, .detail-flow,
   .contact-bg, .foot, .theme-toggle, .private { display: none !important; }
@@ -441,7 +425,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; letter-sp
 
 /* ---------- moving skills strip under the hero ---------- */
 .ticker {
-  overflow: hidden; background: var(--ink); color: var(--paper); padding: 15px 0;
+  overflow: hidden; background: var(--deep); color: #E9ECF2; padding: 15px 0; border-block: 1px solid var(--deep-line);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
@@ -449,7 +433,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; letter-sp
 .ticker:hover .ticker-track { animation-play-state: paused; }
 .ticker ul { display: flex; list-style: none; margin: 0; padding: 0; }
 .ticker li { display: flex; align-items: center; gap: 26px; padding-right: 26px; white-space: nowrap; font: 700 1.05rem var(--display); letter-spacing: -0.01em; }
-.ticker li::after { content: "✦"; font-size: .75rem; color: var(--accent); }
+.ticker li::after { content: "✦"; font-size: .75rem; color: #8B93FF; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 #tools { padding-top: 0; }
 #experience { padding-top: 40px; }
@@ -503,4 +487,64 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; letter-sp
   .resume { width: auto; padding: 0; box-shadow: none; border-radius: 0; font-size: 9.6pt; }
   .resume a { color: var(--cv-accent) !important; }
   .cv-head h1 { font-size: 20pt; }
+}
+
+/* ---------- "Built to be found" SEO points ---------- */
+.seo-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; counter-reset: seo; }
+.seo-item { position: relative; padding-top: 22px; border-top: 2px solid var(--line); }
+.seo-item::before {
+  content: ""; position: absolute; left: 0; top: -2px; height: 2px; width: 36px;
+  background: linear-gradient(90deg, var(--accent), var(--t-seo)); transition: width .5s cubic-bezier(.2, .7, .2, 1);
+}
+.seo-item:hover::before { width: 100%; }
+.seo-item h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+.seo-item p { margin: 0; color: var(--muted); font-size: .92rem; }
+.seo-proof { margin: 36px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: .9rem; color: var(--muted); }
+.seo-proof strong { color: var(--ink); }
+.seo-proof span { display: inline-flex; align-items: center; gap: 6px; }
+.seo-proof span::before { content: "✓"; color: var(--t-seo); font-weight: 800; }
+#seo { padding-top: 24px; }
+@media (max-width: 960px) { .seo-list { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .seo-list { grid-template-columns: 1fr; gap: 24px; } }
+
+/* ---------- motion (CSS only, SEO-safe) ----------
+   - All text is in the HTML from the start; nothing waits for JavaScript.
+   - Scroll reveals use the browser's own view timeline. Browsers without it just show the content.
+   - The headline and intro are never hidden, so the largest paint (LCP) isn't delayed.
+   - Only transform and opacity animate, so there is no layout shift (CLS).
+   - Everything is off for visitors who ask for reduced motion. */
+@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-60px, 40px) scale(1.12); } }
+@keyframes elevate { to { box-shadow: 0 10px 30px -14px var(--shadow); } }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* hero: small pieces arrive in sequence; the headline itself is not animated */
+  .status, .hero-actions, .stats { animation: fade-up .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero-actions { animation-delay: .15s; }
+  .stats { animation-delay: .3s; }
+  .hero::before { animation: drift 16s ease-in-out infinite alternate; }
+  .hero::after { animation: drift 20s ease-in-out infinite alternate-reverse; }
+
+  @supports (animation-timeline: view()) {
+    .section-head, .flow-head, .prow, .flow-step, .job, .skill-group, .seo-item, .seo-proof, .contact-in, .detail-box {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 22%;
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    /* header gets a shadow once you scroll, and a reading-progress line runs along its bottom */
+    .top { animation: elevate linear both; animation-timeline: scroll(root); animation-range: 0 140px; }
+    .top::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; transform-origin: 0 50%;
+      background: linear-gradient(90deg, var(--accent), var(--t-dns), var(--t-render));
+      animation: progress linear both; animation-timeline: scroll(root);
+    }
+  }
+}
+@media print {
+  .seo-list { display: block; }
+  .seo-item { border: 0; padding: 0 0 4pt; }
+  .seo-item::before, .seo-proof { display: none; }
 }

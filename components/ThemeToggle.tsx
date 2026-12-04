@@ -5,7 +5,7 @@
 export default function ThemeToggle() {
   function toggle() {
     const root = document.documentElement;
-    const current = root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const current = root.dataset.theme ?? "dark"; // dark is the default
     const next = current === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     try {

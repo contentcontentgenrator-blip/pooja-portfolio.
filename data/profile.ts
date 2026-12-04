@@ -42,6 +42,20 @@ export const stats = [
 // Core skills in the moving strip under the hero.
 export const highlights = ["PHP", "CodeIgniter", "WordPress", "MySQL", "JavaScript", "jQuery", "AJAX", "REST APIs", "Bootstrap", "Python", "AWS EC2", "Cloudflare", "Technical SEO", "CRM development"];
 
+// "Built to be found": the technical SEO I do on every site.
+export const seo = {
+  title: "Built to be found",
+  lead: "Every site I ship gets the technical SEO done properly, so it loads fast and ranks.",
+  points: [
+    { title: "Core Web Vitals", detail: "Fast, stable pages: lean templates, Cloudflare caching and no layout shift." },
+    { title: "Structured data", detail: "Schema.org markup for organisations, reports, breadcrumbs and people." },
+    { title: "Crawl and index control", detail: "XML sitemaps, robots.txt, canonicals and clean 301 redirects." },
+    { title: "Search Console", detail: "Coverage, queries and fixes tracked after every release." },
+  ],
+  // Shown under the points: what this portfolio site itself does.
+  proof: ["Static HTML pages", "JSON-LD schema", "XML sitemap", "Canonical URLs", "Open Graph previews", "No layout shift"],
+};
+
 // Which home-page section a project appears in.
 export const groups = {
   crm: { title: "CRM suite", lead: "Three connected tools that take a website lead from first form to closed deal. I built all three." },

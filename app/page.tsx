@@ -1,7 +1,7 @@
 import LeadFlow from "@/components/LeadFlow";
 import JsonLd from "@/components/JsonLd";
 import ProjectCards from "@/components/ProjectCards";
-import { education, experience, groups, highlights, profile, projectsIn, skills, stats } from "@/data/profile";
+import { education, experience, groups, highlights, profile, projectsIn, seo, skills, stats } from "@/data/profile";
 
 export default function Home() {
   return (
@@ -88,6 +88,29 @@ export default function Home() {
             <p>{groups.tools.lead}</p>
           </header>
           <ProjectCards items={projectsIn("tools")} />
+        </div>
+      </section>
+
+      {/* Technical SEO points, plus what this site itself does */}
+      <section id="seo" className="section">
+        <div className="wrap">
+          <header className="section-head">
+            <p className="eyebrow">Technical SEO</p>
+            <h2>{seo.title}</h2>
+            <p>{seo.lead}</p>
+          </header>
+          <ol className="seo-list">
+            {seo.points.map((pt) => (
+              <li className="seo-item" key={pt.title}>
+                <h3>{pt.title}</h3>
+                <p>{pt.detail}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="seo-proof">
+            <strong>This portfolio too:</strong>
+            {seo.proof.map((x) => <span key={x}>{x}</span>)}
+          </p>
         </div>
       </section>
 

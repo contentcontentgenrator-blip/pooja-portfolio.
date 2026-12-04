@@ -13,6 +13,7 @@ export default function Header() {
           <Link href="/#crm">CRM</Link>
           <Link href="/#work">Websites</Link>
           <Link href="/#tools">Automation</Link>
+          <Link href="/#seo">SEO</Link>
           <Link href="/#experience">Experience</Link>
           <Link href="/resume">Resume</Link>
           <Link className="nav-cta" href="/#contact">Contact</Link>

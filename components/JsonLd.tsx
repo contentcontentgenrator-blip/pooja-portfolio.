@@ -29,9 +29,9 @@ export default function JsonLd() {
         email: `mailto:${profile.email}`,
         telephone: profile.phone,
         address: { "@type": "PostalAddress", addressLocality: "Pune", addressRegion: "Maharashtra", addressCountry: "IN" },
-        worksFor: { "@type": "Organization", name: experience[0].company },
+        worksFor: { "@type": "Organization", name: experience[0].company, url: "https://www.reportsinsights.com/" },
         alumniOf: { "@type": "CollegeOrUniversity", name: education[0].place },
-        knowsAbout: ["PHP", "WordPress", "MySQL", "JavaScript", "CRM development", "Lead capture", "Node.js", "PostgreSQL", "React", "Next.js", "AWS EC2", "Cloudflare CDN", "Technical SEO", "Core Web Vitals"],
+        knowsAbout: ["PHP", "CodeIgniter", "WordPress", "MySQL", "JavaScript", "jQuery", "AJAX", "REST APIs", "CRM development", "Email marketing automation", "Lead capture", "Python", "Node.js", "PostgreSQL", "React", "Next.js", "AWS EC2", "Cloudflare CDN", "Technical SEO", "Structured data", "Core Web Vitals"],
         sameAs: [profile.linkedin, profile.github].filter(Boolean),
       },
       {

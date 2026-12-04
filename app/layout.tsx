@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   applicationName: `${profile.name} — Portfolio`,
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
-  keywords: ["Pooja Datal", "PHP developer Pune", "WordPress developer", "web developer Pune", "CRM developer", "Sales CRM", "DM CRM", "lead capture", "technical SEO", "portfolio"],
+  keywords: ["Pooja Datal", "PHP developer Pune", "WordPress developer Pune", "CodeIgniter developer", "web developer Pune", "CRM developer", "Sales CRM", "DM CRM", "email marketing tool", "Python automation", "market research website developer", "technical SEO", "Core Web Vitals", "portfolio"],
   alternates: { canonical: "/", languages: { "en-IN": "/", "x-default": "/" } },
   openGraph: {
     type: "profile",
@@ -43,11 +43,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F7F9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0D12" },
-  ],
-  colorScheme: "light dark",
+  themeColor: "#0B0D12",
+  colorScheme: "dark light",
 };
 
 // Applies a saved light/dark choice before the page paints, so there is no flash.
